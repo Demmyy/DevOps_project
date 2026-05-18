@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-hello
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1-hello
+  template:
+    metadata:
+      labels:
+        app: app1-hello
+    spec:
+      containers:         
+        - name: app1-hello    
+          image: embarkx/hello-python  
+          env: 
+            - name: ENV_VALUE
+              value: "Hello from app1-hello"
+            - name: DB_PASSWORD
+              value: "shdjxni=dd"
+          ports:          
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app1-hello
+spec:
+  selector:
+    app: app1-hello
+  type: NodePort
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 32700

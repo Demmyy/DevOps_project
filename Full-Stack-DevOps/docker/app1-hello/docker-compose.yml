@@ -1,0 +1,15 @@
+services:
+  hello-py:
+    build: ./python
+    image: dee2026/hello-python
+    ports:
+      - 3000:3000
+    environment:
+      - ENV_VALUE=${ENV_VALUE}
+  hello-node:
+    build: ./node
+    image: dee2026/hello-node
+    ports:
+      - 3001:3000
+    environment:
+      - ENV_VALUE=${ENV_VALUE}
